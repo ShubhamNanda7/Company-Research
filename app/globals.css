@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #0b1220;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(231, 236, 245, 0.035) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  color: #e7ecf5;
+}
+
+::selection {
+  background: #e8a93b;
+  color: #0b1220;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #22304a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c3d5e;
+}
+
+/* Focus ring used on interactive form controls */
+.focus-glow:focus {
+  outline: none;
+  border-color: #e8a93b;
+  box-shadow: 0 0 0 3px rgba(232, 169, 59, 0.14);
+}
+
+/* Pulsing status dot (progress trail) */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+/* Message entrance */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Signature seal mark rotation, used in header/hero/progress */
+@keyframes seal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.seal-spin {
+  animation: seal-spin 9s linear infinite;
+}
+
+/* Ambient hero glow blobs */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-16px, 14px) scale(1.05);
+  }
+}
+.glow-drift {
+  animation: drift 14s ease-in-out infinite;
+}
+.glow-drift-slow {
+  animation: drift 20s ease-in-out infinite reverse;
+}
+
+/* Vertical connector line growth for progress trail */
+@keyframes grow-line {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.grow-line {
+  animation: grow-line 0.5s ease-out both;
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-spin,
+  .glow-drift,
+  .glow-drift-slow,
+  .pulse-dot,
+  .fade-up,
+  .grow-line {
+    animation: none !important;
+  }
+}
